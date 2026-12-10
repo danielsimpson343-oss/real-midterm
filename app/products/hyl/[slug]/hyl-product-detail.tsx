@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CatalogProduct } from "@/lib/catalog";
+import { UNSPLASH_URL } from "@/lib/hyl-photos";
 import { CATEGORY_LABELS } from "@/lib/shelf-validation";
 import ProductImage from "../../product-image";
 
@@ -53,7 +54,19 @@ export default function HylProductDetail({ slug }: { slug: string }) {
         {product.brand} · {CATEGORY_LABELS[product.category]} · <span className="tag">HYL exclusive</span>
       </p>
       <div style={{ maxWidth: 400 }}>
-        <ProductImage name={product.name} thumbnail={null} category={product.category} large />
+        <ProductImage name={product.name} thumbnail={product.thumbnail} category={product.category} large />
+        {product.photoCredit && (
+          <p className="muted" style={{ fontSize: "0.8rem", marginTop: "0.25rem" }}>
+            Photo by{" "}
+            <a href={product.photoCredit.url} target="_blank" rel="noreferrer">
+              {product.photoCredit.name}
+            </a>{" "}
+            on{" "}
+            <a href={UNSPLASH_URL} target="_blank" rel="noreferrer">
+              Unsplash
+            </a>
+          </p>
+        )}
       </div>
       <p style={{ fontSize: "1.25rem", fontWeight: "bold", marginTop: "1rem" }}>${product.price.toFixed(2)}</p>
       <p style={{ lineHeight: 1.6, marginTop: "0.5rem" }}>{product.description}</p>

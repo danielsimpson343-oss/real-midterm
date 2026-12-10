@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { Category } from "@/lib/shelf-validation";
 
 const ICONS: Record<Category, string> = {
@@ -10,8 +13,8 @@ const ICONS: Record<Category, string> = {
 };
 
 /**
- * A product's photo, or for HYL's own products (which have no photos) a
- * simple tile with the brand and a category mark.
+ * A product's photo. If it has none, or the photo fails to load, a simple
+ * tile with the brand and a category mark stands in for it.
  */
 export default function ProductImage({
   name,
@@ -24,9 +27,13 @@ export default function ProductImage({
   category: Category;
   large?: boolean;
 }) {
-  if (thumbnail) {
-    // eslint-disable-next-line @next/next/no-img-element -- remote DummyJSON thumbnails
-    return <img src={thumbnail} alt={name} className="product-photo" />;
+  const [failed, setFailed] = useState(false);
+
+  if (thumbnail && !failed) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- remote Unsplash/DummyJSON photos
+      <img src={thumbnail} alt={name} className="product-photo" loading="lazy" onError={() => setFailed(true)} />
+    );
   }
   return (
     <div className={`product-tile tile-${category}${large ? " large" : ""}`} role="img" aria-label={name}>

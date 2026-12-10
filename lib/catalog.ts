@@ -1,6 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import { products } from "../drizzle/schema";
 import type { Database } from "./db";
+import { hylPhotoCredit, hylPhotoUrl, type PhotoCredit } from "./hyl-photos";
 import type { Category } from "./shelf-validation";
 import { getShopSections } from "./shop";
 import { addHylToShelfHref, addToShelfHref, shelfCategoryFor } from "./shop-category";
@@ -19,6 +20,8 @@ export type CatalogProduct = {
   brand: string | null;
   price: number;
   thumbnail: string | null;
+  /** Who took the photo, for stock photos that need a credit. */
+  photoCredit: PhotoCredit | null;
   category: Category;
   addToShelfHref: string;
 };
@@ -52,7 +55,8 @@ export function fromHyl(p: HylProduct): CatalogProduct {
     name: p.name,
     brand: p.brand,
     price: p.priceCents / 100,
-    thumbnail: null,
+    thumbnail: hylPhotoUrl(p.slug),
+    photoCredit: hylPhotoCredit(p.slug),
     category,
     addToShelfHref: addHylToShelfHref({ name: p.name, brand: p.brand, category }),
   };
@@ -100,6 +104,7 @@ export function createCatalogService(db: Database, loadDummyJson: typeof getShop
               brand: null,
               price: p.price,
               thumbnail: p.thumbnail,
+              photoCredit: null,
               category: shelfCategoryFor(section.slug),
               addToShelfHref: addToShelfHref({ id: p.id, title: p.title, category: section.slug }),
             });
