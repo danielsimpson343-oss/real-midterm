@@ -479,3 +479,31 @@ h3 {
   font-size: 0.8rem;
   margin-top: 0.25rem;
 }
+
+/* Shelf: time-to-replace reminders (icon + words, never color alone) */
+.reminder {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  line-height: 1.4;
+}
+.reminder-soon {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+.reminder-replace {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.reminder-summary {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--clay);
+  border-radius: 6px;
+  background: var(--sage);
+  line-height: 1.5;
+}

@@ -18,10 +18,10 @@ const emails = async () => (await testDb.database.select().from(users)).map((u) 
 describe("db/one-off/remove_test_accounts.sql", () => {
   it("removes the capstone test accounts and their shelf items, and keeps everyone else", async () => {
     const testA = await testDb.addUser("capstone-test-a@example.com");
-    await testDb.addUser("capstone-test-g@example.com");
+    await testDb.addUser("capstone-test-h@example.com");
     const real = await testDb.addUser("daniel@example.com");
     // Look-alikes that must survive: not on the list exactly.
-    await testDb.addUser("capstone-test-h@example.com");
+    await testDb.addUser("capstone-test-z@example.com");
     await testDb.addUser("capstone-test-a@example.org");
     await testDb.database.insert(shelfItems).values([
       { userId: testA, name: "Argan Oil", category: "hair" },
@@ -30,7 +30,7 @@ describe("db/one-off/remove_test_accounts.sql", () => {
 
     await testDb.client.exec(SCRIPT);
 
-    expect(await emails()).toEqual(["capstone-test-a@example.org", "capstone-test-h@example.com", "daniel@example.com"]);
+    expect(await emails()).toEqual(["capstone-test-a@example.org", "capstone-test-z@example.com", "daniel@example.com"]);
     const items = await testDb.database.select().from(shelfItems);
     expect(items.map((i) => i.name)).toEqual(["Shea Butter"]);
   });
