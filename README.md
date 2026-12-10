@@ -10,6 +10,7 @@ HYL is a skin and hair care shop with **My Shelf**: a private list where anyone 
 - **Create an account, sign in, and sign out** with email and password.
 - **My Shelf** (signed in only): add a product, see your list, open one for its details, edit it, and delete it. "Add to my shelf" on any shop product pre-fills the form.
 - Your shelf is yours alone: the API refuses anyone who isn't signed in, and nobody can see, change, or delete someone else's items.
+- **Cart and checkout:** add HYL products to a cart (it's kept in your browser, so you can fill it before signing in), change quantities, and place an order once signed in. **My Orders** lists your orders with what each line cost. This is a demo store: placing an order takes no payment and ships nothing.
 
 ## Built with
 
@@ -32,7 +33,7 @@ You need [Node.js](https://nodejs.org) 20 or newer and a free [Neon](https://neo
    npm install
    ```
 
-2. Create the database tables. In the Neon dashboard, open your project's **SQL Editor** and run each file in [`db/`](db/) in order: paste the whole of [`db/001_initial_schema.sql`](db/001_initial_schema.sql) and run it, then do the same with [`db/002_hyl_catalog.sql`](db/002_hyl_catalog.sql) (HYL's product catalog). With `psql` installed you can instead run `psql "<your connection string>" -f db/001_initial_schema.sql` and then the same for `002`. Each file is safe to run more than once.
+2. Create the database tables. In the Neon dashboard, open your project's **SQL Editor** and run each file in [`db/`](db/) in order: paste the whole of [`db/001_initial_schema.sql`](db/001_initial_schema.sql) and run it, then do the same with [`db/002_hyl_catalog.sql`](db/002_hyl_catalog.sql) (HYL's product catalog) and [`db/003_orders.sql`](db/003_orders.sql) (orders and their lines). With `psql` installed you can instead run `psql "<your connection string>" -f db/001_initial_schema.sql` and then the same for `002`. Each file is safe to run more than once.
 
 3. Set the environment variables. Copy the example file and fill in the values:
 
@@ -83,6 +84,8 @@ Listed in [`.env.example`](.env.example). Real values go in `.env.local` (never 
 - `lib/auth.ts` sets up Better Auth. `app/api/auth/[...all]/route.ts` only lets through the four auth endpoints the app uses (sign up, sign in, sign out, get session).
 - `app/api/shelf` is the shelf API: `GET`/`POST /api/shelf` and `GET`/`PATCH`/`DELETE /api/shelf/:id`. Every request checks the session (401 if signed out). Every query is limited to the caller's own items, so someone else's item answers 404.
 - `app/shelf/*` are the shelf pages. They call the API from the browser and never touch the database directly.
+- `app/api/orders` is the orders API: `GET`/`POST /api/orders` and `GET /api/orders/:id`, with the same 401/404 rules. The browser sends only product slugs and quantities; `lib/order-service.ts` looks up each price in the `products` table and saves the order and its lines in one transaction, copying the name and price so an old order still shows what was paid.
+- `lib/cart.ts` keeps the cart in `localStorage`; `app/cart` and `app/orders/*` are the cart and order pages.
 
 ## Who built what
 

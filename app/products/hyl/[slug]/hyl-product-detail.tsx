@@ -6,6 +6,7 @@ import type { CatalogProduct } from "@/lib/catalog";
 import { UNSPLASH_URL } from "@/lib/hyl-photos";
 import { CATEGORY_LABELS } from "@/lib/shelf-validation";
 import ProductImage from "../../product-image";
+import AddToCart from "./add-to-cart";
 
 type Detail = CatalogProduct & { description: string };
 
@@ -70,11 +71,12 @@ export default function HylProductDetail({ slug }: { slug: string }) {
       </div>
       <p style={{ fontSize: "1.25rem", fontWeight: "bold", marginTop: "1rem" }}>${product.price.toFixed(2)}</p>
       <p style={{ lineHeight: 1.6, marginTop: "0.5rem" }}>{product.description}</p>
-      <p style={{ marginTop: "1.5rem" }}>
-        <Link href={product.addToShelfHref} className="button">
+      <div className="actions">
+        <AddToCart slug={slug} />
+        <Link href={product.addToShelfHref} className="button secondary">
           + Add to my shelf
         </Link>
-      </p>
+      </div>
     </>
   );
 }
