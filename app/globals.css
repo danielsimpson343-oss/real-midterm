@@ -453,3 +453,29 @@ h3 {
     background-position: 30% 60%;
   }
 }
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding: 2rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.footer a {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.footer-note {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
