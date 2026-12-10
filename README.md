@@ -6,7 +6,7 @@ HYL is a skin and hair care shop with **My Shelf**: a private list where anyone 
 
 ## What you can do
 
-- **Browse the shop** without an account (products come from the public [DummyJSON](https://dummyjson.com) API).
+- **Browse the shop** without an account: HYL's own hair, skin and body care catalog (stored in our database), plus products from the public [DummyJSON](https://dummyjson.com) API.
 - **Create an account, sign in, and sign out** with email and password.
 - **My Shelf** (signed in only): add a product, see your list, open one for its details, edit it, and delete it. "Add to my shelf" on any shop product pre-fills the form.
 - Your shelf is yours alone: the API refuses anyone who isn't signed in, and nobody can see, change, or delete someone else's items.
@@ -32,7 +32,7 @@ You need [Node.js](https://nodejs.org) 20 or newer and a free [Neon](https://neo
    npm install
    ```
 
-2. Create the database tables. In the Neon dashboard, open your project's **SQL Editor**, paste the whole of [`db/001_initial_schema.sql`](db/001_initial_schema.sql), and run it. (Or, with `psql` installed: `psql "<your connection string>" -f db/001_initial_schema.sql`.) It's safe to run more than once.
+2. Create the database tables. In the Neon dashboard, open your project's **SQL Editor** and run each file in [`db/`](db/) in order: paste the whole of [`db/001_initial_schema.sql`](db/001_initial_schema.sql) and run it, then do the same with [`db/002_hyl_catalog.sql`](db/002_hyl_catalog.sql) (HYL's product catalog). With `psql` installed you can instead run `psql "<your connection string>" -f db/001_initial_schema.sql` and then the same for `002`. Each file is safe to run more than once.
 
 3. Set the environment variables. Copy the example file and fill in the values:
 
@@ -75,6 +75,7 @@ Listed in [`.env.example`](.env.example). Real values go in `.env.local` (never 
 
 - `db/001_initial_schema.sql` creates every table. Database changes are plain `.sql` files, run by hand against each environment's database.
 - `drizzle/schema.ts` describes the same tables to the app.
+- `lib/catalog.ts` merges HYL's own products (the `products` table) with DummyJSON's into shop sections, served read-only by `GET /api/products` and `GET /api/products/:slug`. If either source is down, the shop still shows the other.
 - `lib/auth.ts` sets up Better Auth. `app/api/auth/[...all]/route.ts` only lets through the four auth endpoints the app uses (sign up, sign in, sign out, get session).
 - `app/api/shelf` is the shelf API: `GET`/`POST /api/shelf` and `GET`/`PATCH`/`DELETE /api/shelf/:id`. Every request checks the session (401 if signed out). Every query is limited to the caller's own items, so someone else's item answers 404.
 - `app/shelf/*` are the shelf pages. They call the API from the browser and never touch the database directly.
