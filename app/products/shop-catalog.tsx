@@ -35,19 +35,20 @@ export default function ShopCatalog() {
   return (
     <>
       <p className="muted">
-        {total} products, including HYL&apos;s own hair, skin and body care. Open one to add it to your shelf.
+        {total} products: HYL&apos;s own hair, skin and body care first, then a few from other brands. Open one to
+        add it to your shelf.
       </p>
       <nav aria-label="Shop sections" className="actions" style={{ marginTop: 0 }}>
         {sections.map((s) => (
-          <a key={s.category} href={`#${s.category}`} className="tag" style={{ marginTop: 0 }}>
+          <a key={s.id} href={`#${s.id}`} className="tag" style={{ marginTop: 0 }}>
             {s.label} ({s.products.length})
           </a>
         ))}
       </nav>
 
       {sections.map((section) => (
-        <section key={section.category} id={section.category} aria-labelledby={`${section.category}-heading`}>
-          <h2 id={`${section.category}-heading`} style={{ marginTop: "2rem" }}>
+        <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`}>
+          <h2 id={`${section.id}-heading`} style={{ marginTop: "2rem" }}>
             {section.label}
           </h2>
           <div className="shelf-grid" style={{ marginTop: "0.75rem" }}>

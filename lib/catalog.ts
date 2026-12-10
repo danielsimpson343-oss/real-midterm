@@ -26,7 +26,14 @@ export type CatalogProduct = {
   addToShelfHref: string;
 };
 
-export type CatalogSection = { category: Category; label: string; products: CatalogProduct[] };
+/**
+ * One section of the shop. HYL's own products are grouped by category; every
+ * other brand's product goes in one "Other brands" section at the end, so the
+ * shop leads with HYL. `id` is unique and used as the page anchor.
+ */
+export type CatalogSection = { id: string; label: string; products: CatalogProduct[] };
+
+export const OTHER_BRANDS_ID = "other-brands";
 
 export type HylProduct = typeof products.$inferSelect;
 
@@ -62,14 +69,19 @@ export function fromHyl(p: HylProduct): CatalogProduct {
   };
 }
 
-/** Groups products into SECTION_ORDER, HYL's own first within each section, dropping empty sections. */
+/**
+ * HYL's products grouped into SECTION_ORDER, then every other brand's product
+ * in one "Other brands" section (in the order given). Empty sections are dropped.
+ */
 export function toSections(all: CatalogProduct[]): CatalogSection[] {
-  return SECTION_ORDER.flatMap(({ category, label }) => {
-    const inSection = all
-      .filter((p) => p.category === category)
-      .sort((a, b) => (a.source === b.source ? 0 : a.source === "hyl" ? -1 : 1));
-    return inSection.length ? [{ category, label, products: inSection }] : [];
+  const hyl = all.filter((p) => p.source === "hyl");
+  const others = all.filter((p) => p.source !== "hyl");
+  const sections: CatalogSection[] = SECTION_ORDER.flatMap(({ category, label }) => {
+    const inSection = hyl.filter((p) => p.category === category);
+    return inSection.length ? [{ id: category, label, products: inSection }] : [];
   });
+  if (others.length) sections.push({ id: OTHER_BRANDS_ID, label: "Other brands", products: others });
+  return sections;
 }
 
 export function createCatalogService(db: Database, loadDummyJson: typeof getShopSections = getShopSections) {

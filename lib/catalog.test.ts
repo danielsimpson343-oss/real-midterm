@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { products } from "../drizzle/schema";
 import { createTestDatabase } from "../test/pglite";
-import { createCatalogService, isSlug } from "./catalog";
+import { createCatalogService, isSlug, toSections, type CatalogProduct } from "./catalog";
 import type { ShopSection } from "./shop";
 
 let testDb: Awaited<ReturnType<typeof createTestDatabase>>;
@@ -53,13 +53,24 @@ describe("getHyl", () => {
 });
 
 describe("sections", () => {
-  it("merges HYL and DummyJSON products by category, in shop order, HYL first", async () => {
+  it("groups HYL products by category, then puts every other brand in one last section", async () => {
     const sections = await createCatalogService(testDb.database, dummy(djSections)).sections();
-    expect(sections.map((s) => s.label)).toEqual(["Hair care", "Skin care", "Body care", "Makeup"]);
+    expect(sections.map((s) => s.label)).toEqual(["Hair care", "Skin care", "Body care", "Other brands"]);
+    expect(sections.map((s) => s.id)).toEqual(["hair", "skin", "body", "other-brands"]);
 
-    const skin = sections.find((s) => s.category === "skin")!;
-    expect(skin.products[0].source).toBe("hyl");
-    expect(skin.products.at(-1)).toMatchObject({ source: "dummyjson", name: "Hand Soap", href: "/products/101" });
+    const skin = sections.find((s) => s.id === "skin")!;
+    expect(skin.products.every((p) => p.source === "hyl")).toBe(true);
+
+    const others = sections.at(-1)!;
+    expect(others.products.map((p) => p.name)).toEqual(["Hand Soap", "Mascara"]);
+    expect(others.products[0]).toMatchObject({ source: "dummyjson", href: "/products/101", category: "skin" });
+  });
+
+  it("gives every section a unique id, even if HYL adds an 'other' product", () => {
+    const hylOther = { source: "hyl", category: "other" } as CatalogProduct;
+    const dj = { source: "dummyjson", category: "makeup" } as CatalogProduct;
+    const ids = toSections([hylOther, dj]).map((s) => s.id);
+    expect(ids).toEqual(["other", "other-brands"]);
   });
 
   it("links HYL products to their own page and pre-fills Add to my shelf without a product id", async () => {

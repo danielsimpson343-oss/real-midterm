@@ -75,7 +75,8 @@ Listed in [`.env.example`](.env.example). Real values go in `.env.local` (never 
 
 - `db/001_initial_schema.sql` creates every table. Database changes are plain `.sql` files, run by hand against each environment's database.
 - `drizzle/schema.ts` describes the same tables to the app.
-- `lib/catalog.ts` merges HYL's own products (the `products` table) with DummyJSON's into shop sections, served read-only by `GET /api/products` and `GET /api/products/:slug`. If either source is down, the shop still shows the other.
+- `lib/catalog.ts` merges HYL's own products (the `products` table, grouped by category) with DummyJSON's (in one "Other brands" section at the end) into shop sections, served read-only by `GET /api/products` and `GET /api/products/:slug`. If either source is down, the shop still shows the other.
+- `db/one-off/` holds one-off data fixes run by hand in the Neon SQL Editor, not part of setup. `remove_test_accounts.sql` removes the test accounts made while checking the site before the demo.
 - `lib/hyl-photos.ts` maps each HYL product to a free stock photo from [Unsplash](https://unsplash.com) (Unsplash License), loaded straight from images.unsplash.com. Each product page credits the photographer. If a photo fails to load, the page shows a simple HYL tile instead.
 - `lib/nature-photos.ts` holds the site's nature photos (the home page's waterfall, garden, grove, wildflowers and herbs, and the About page's mountain valley), also free Unsplash photos credited on the page. The earth-tone colors live as CSS variables at the top of `app/globals.css`, with a matching dark mode.
 - `lib/auth.ts` sets up Better Auth. `app/api/auth/[...all]/route.ts` only lets through the four auth endpoints the app uses (sign up, sign in, sign out, get session).

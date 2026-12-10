@@ -61,8 +61,8 @@ export default async function HomePage() {
           <p className="eyebrow">Hallelu Yahuah le&apos;olam</p>
           <h1>Straight from nature&apos;s garden</h1>
           <p>
-            HYL skin and hair care is made from plants, butters and oils: shea, rosemary, lavender, aloe and more.
-            Gentle care for your skin and hair, the way nature made it.
+            HYL skin and hair care is built around plants, butters and oils: shea, rosemary, lavender, aloe and more.
+            Gentle care for your skin and hair, inspired by nature.
           </p>
           <div className="actions" style={{ justifyContent: "center" }}>
             <Link href="/products" className="button">
@@ -90,8 +90,8 @@ export default async function HomePage() {
           title="Herbs grown for healing"
           botanicals={["Rosemary", "Peppermint", "Chamomile", "Aloe vera", "Calendula"]}
         >
-          Our hair care starts in the herb garden. Rosemary and peppermint wake up the scalp, chamomile and calendula
-          calm it, and aloe brings the moisture back.
+          Our hair care starts in the herb garden. Rosemary and peppermint are long-time favorites for the scalp,
+          chamomile and calendula for calm, and aloe for moisture.
         </NatureSection>
 
         <NatureSection
@@ -110,22 +110,22 @@ export default async function HomePage() {
           id="flowers"
           photo={naturePhoto("flowers")}
           eyebrow="The wildflowers"
-          title="Color without the chemicals"
+          title="Color and scent from the flowers"
           botanicals={["Rose", "Poppy", "Cornflower", "Marigold"]}
         >
-          Flower waters and petal extracts give our toners and body care their color and scent, with no harsh
-          fragrances added.
+          Flower waters and petals inspire the soft colors and gentle scents of our toners and body care.
         </NatureSection>
 
         <NatureSection
           id="herbs"
           photo={naturePhoto("herbs")}
           eyebrow="The apothecary"
-          title="Dried slowly, used whole"
+          title="An old apothecary tradition"
           botanicals={["Lavender", "Sage", "Thyme", "Nettle"]}
           flip
         >
-          Herbs are dried slowly and steeped into oils and butters, so you get the whole plant, not just its smell.
+          For generations, dried herbs like lavender, sage and thyme have been steeped into oils and butters. Our care
+          is inspired by that tradition.
         </NatureSection>
       </div>
 

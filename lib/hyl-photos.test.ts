@@ -30,7 +30,7 @@ describe("HYL product photos", () => {
 
   it("shows HYL photos in the shop's sections", async () => {
     const sections = await createCatalogService(testDb.database, noDummy).sections();
-    const hair = sections.find((s) => s.category === "hair")!;
+    const hair = sections.find((s) => s.id === "hair")!;
     expect(hair.products.every((p) => p.thumbnail?.startsWith("https://images.unsplash.com/"))).toBe(true);
   });
 
