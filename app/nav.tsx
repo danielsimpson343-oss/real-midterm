@@ -1,25 +1,30 @@
 import Link from "next/link";
+import { getOptionalUser } from "@/lib/session";
+import SignOutButton from "./sign-out-button";
 
-export default function Nav() {
+export default async function Nav() {
+  const user = await getOptionalUser();
+
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        gap: "2rem",
-        padding: "1.25rem",
-        borderBottom: "1px solid #eee",
-      }}
-    >
-      <Link href="/" style={{ fontWeight: "bold", textDecoration: "none", color: "#000" }}>
+    <nav className="nav">
+      <Link href="/" className="nav-brand">
         HYL
       </Link>
-      <Link href="/products" style={{ textDecoration: "none", color: "#000" }}>
-        Shop
-      </Link>
-      <Link href="/about" style={{ textDecoration: "none", color: "#000" }}>
-        About
-      </Link>
+      <Link href="/products">Shop</Link>
+      <Link href="/about">About</Link>
+      {user ? (
+        <>
+          <Link href="/shelf">My Shelf</Link>
+          <SignOutButton />
+        </>
+      ) : (
+        <>
+          <Link href="/sign-in">Sign in</Link>
+          <Link href="/sign-up" className="nav-cta">
+            Sign up
+          </Link>
+        </>
+      )}
     </nav>
   );
 }
