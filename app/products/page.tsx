@@ -1,38 +1,44 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { getShopSections } from "@/lib/shop";
 
-type Product = {
-  id: number;
-  title: string;
-  price: number;
-  thumbnail: string;
-};
-
-async function getProducts(): Promise<Product[]> {
-  const res = await fetch("https://dummyjson.com/products/category/beauty");
-  if (!res.ok) {
-    throw new Error("Failed to fetch products");
-  }
-  const data = await res.json();
-  return data.products;
-}
+export const metadata: Metadata = { title: "Shop · HYL" };
 
 export default async function ProductsPage() {
-  const products = await getProducts();
+  const sections = await getShopSections();
+  const total = sections.reduce((n, s) => n + s.products.length, 0);
 
   return (
-    <main style={{ padding: "2rem" }}>
+    <main className="page">
       <h1>Shop All Products</h1>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "1.5rem" }}>
-        {products.map((product) => (
-          <Link key={product.id} href={`/products/${product.id}`} style={{ textDecoration: "none", color: "inherit" }}>
-            <div style={{ border: "1px solid #ddd", borderRadius: "8px", padding: "1rem" }}>
-              <img src={product.thumbnail} alt={product.title} style={{ width: "100%", borderRadius: "4px" }} />
-              <h3>{product.title}</h3>
-              <p>${product.price}</p>
-            </div>
-          </Link>
+      <p className="muted">
+        {total} products across skin care, makeup and fragrance. Open one to add it to your shelf.
+      </p>
+      <nav aria-label="Shop sections" className="actions" style={{ marginTop: 0 }}>
+        {sections.map((s) => (
+          <a key={s.slug} href={`#${s.slug}`} className="tag" style={{ marginTop: 0 }}>
+            {s.label} ({s.products.length})
+          </a>
         ))}
-      </div>
+      </nav>
+
+      {sections.map((section) => (
+        <section key={section.slug} id={section.slug} aria-labelledby={`${section.slug}-heading`}>
+          <h2 id={`${section.slug}-heading`} style={{ marginTop: "2rem" }}>
+            {section.label}
+          </h2>
+          <div className="shelf-grid" style={{ marginTop: "0.75rem" }}>
+            {section.products.map((product) => (
+              <Link key={product.id} href={`/products/${product.id}`} className="card">
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote DummyJSON thumbnails, as before */}
+                <img src={product.thumbnail} alt={product.title} style={{ width: "100%", borderRadius: "4px" }} />
+                <h3 style={{ marginTop: "0.5rem" }}>{product.title}</h3>
+                <p>${product.price}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }
