@@ -24,3 +24,12 @@ export function addToShelfHref(product: { id: number; title: string; brand?: str
   if (product.brand) params.set("brand", product.brand);
   return `/shelf/new?${params.toString()}`;
 }
+
+/**
+ * The /shelf/new link for an HYL catalog product. No productId: shelf items
+ * link only to DummyJSON product ids, so this just pre-fills the form.
+ */
+export function addHylToShelfHref(product: { name: string; brand: string; category: Category }) {
+  const params = new URLSearchParams({ name: product.name, brand: product.brand, category: product.category });
+  return `/shelf/new?${params.toString()}`;
+}

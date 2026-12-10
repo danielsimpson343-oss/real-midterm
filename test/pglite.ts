@@ -1,19 +1,24 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import * as schema from "../drizzle/schema";
 import type { Database } from "../lib/db";
 
-const SCHEMA_SQL = readFileSync(path.join(process.cwd(), "db", "001_initial_schema.sql"), "utf8");
+const DB_DIR = path.join(process.cwd(), "db");
+/** Every db/NNN_*.sql file, in order: the same scripts run by hand in Neon. */
+const SQL_FILES = readdirSync(DB_DIR)
+  .filter((f) => /^\d{3}_.*\.sql$/.test(f))
+  .sort()
+  .map((f) => readFileSync(path.join(DB_DIR, f), "utf8"));
 
 /**
- * A fresh in-memory Postgres loaded with db/001_initial_schema.sql, so tests
- * run against the real tables, constraints and foreign keys.
+ * A fresh in-memory Postgres loaded with every db/*.sql script, so tests run
+ * against the real tables, constraints, foreign keys and seeded catalog.
  */
 export async function createTestDatabase() {
   const client = new PGlite();
-  await client.exec(SCHEMA_SQL);
+  for (const sql of SQL_FILES) await client.exec(sql);
   const database = drizzle({ client, schema }) as unknown as Database;
 
   async function addUser(email: string) {

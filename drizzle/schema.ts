@@ -82,6 +82,22 @@ export const verifications = pgTable(
   (t) => [index("verifications_identifier_idx").on(t.identifier)],
 );
 
+/** HYL's own catalog (db/002_hyl_catalog.sql). Read-only in the app. */
+export const products = pgTable(
+  "products",
+  {
+    id: serial().primaryKey(),
+    slug: text().notNull(),
+    name: text().notNull(),
+    brand: text().notNull(),
+    category: text().notNull(),
+    priceCents: integer("price_cents").notNull(),
+    description: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("products_slug_key").on(t.slug)],
+);
+
 export const shelfItems = pgTable(
   "shelf_items",
   {
