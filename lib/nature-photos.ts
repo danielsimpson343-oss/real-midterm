@@ -1,12 +1,13 @@
 import { unsplashImageUrl, unsplashProfileUrl, type PhotoCredit } from "./hyl-photos";
 
 /**
- * The nature photos on the home page: the waterfall behind the hero, then the
- * garden, the grove, wildflowers and herbs. Free Unsplash photos, hotlinked
+ * The site's nature photos: on the home page the waterfall behind the hero,
+ * then the garden, the grove, wildflowers and herbs; on the About page the
+ * mountain valley. Free Unsplash photos, hotlinked
  * and credited like the product photos.
  */
 
-export type NaturePhotoKey = "waterfall" | "garden" | "grove" | "flowers" | "herbs";
+export type NaturePhotoKey = "waterfall" | "garden" | "grove" | "flowers" | "herbs" | "valley";
 
 export type NaturePhoto = { src: string; alt: string; credit: PhotoCredit };
 
@@ -41,9 +42,15 @@ const PHOTOS: Record<NaturePhotoKey, { imageId: string; alt: string; photographe
     photographer: "Anne Nygård",
     username: "polarmermaid",
   },
+  valley: {
+    imageId: "1784870518748-f99ca1ea74f3",
+    alt: "A bison grazing among sagebrush and wildflowers in a wide mountain valley with a winding river",
+    photographer: "Fabio Sasso",
+    username: "abduzeedo",
+  },
 };
 
-/** One home-page photo at the given size (3:2 unless a height is given). */
+/** One nature photo at the given size (3:2 unless a height is given). */
 export function naturePhoto(key: NaturePhotoKey, width = 900, height = Math.round((width * 2) / 3)): NaturePhoto {
   const p = PHOTOS[key];
   return {

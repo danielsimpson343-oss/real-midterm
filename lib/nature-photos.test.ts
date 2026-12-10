@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { unsplashImageUrl, unsplashProfileUrl } from "./hyl-photos";
 import { NATURE_PHOTO_KEYS, naturePhoto } from "./nature-photos";
 
-describe("home page nature photos", () => {
-  it("has the waterfall, garden, grove, flowers and herbs", () => {
-    expect([...NATURE_PHOTO_KEYS].sort()).toEqual(["flowers", "garden", "grove", "herbs", "waterfall"]);
+describe("nature photos", () => {
+  it("has the home page's waterfall, garden, grove, flowers and herbs, and the About page's valley", () => {
+    expect([...NATURE_PHOTO_KEYS].sort()).toEqual(["flowers", "garden", "grove", "herbs", "valley", "waterfall"]);
   });
 
   it("gives every photo an images.unsplash.com URL, alt text and a photographer credit", () => {

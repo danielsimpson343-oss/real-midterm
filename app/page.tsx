@@ -1,22 +1,7 @@
 import Link from "next/link";
-import { UNSPLASH_URL } from "@/lib/hyl-photos";
 import { naturePhoto, type NaturePhoto } from "@/lib/nature-photos";
 import { getOptionalUser } from "@/lib/session";
-
-function Credit({ photo }: { photo: NaturePhoto }) {
-  return (
-    <p className="credit">
-      Photo by{" "}
-      <a href={photo.credit.url} target="_blank" rel="noreferrer">
-        {photo.credit.name}
-      </a>{" "}
-      on{" "}
-      <a href={UNSPLASH_URL} target="_blank" rel="noreferrer">
-        Unsplash
-      </a>
-    </p>
-  );
-}
+import PhotoCredit from "./photo-credit";
 
 function NatureSection({
   id,
@@ -40,7 +25,7 @@ function NatureSection({
       {/* eslint-disable-next-line @next/next/no-img-element -- hotlinked Unsplash photo, as Unsplash asks */}
       <img src={photo.src} alt={photo.alt} loading="lazy" />
       <figcaption>
-        <Credit photo={photo} />
+        <PhotoCredit credit={photo.credit} />
       </figcaption>
     </figure>
   );
@@ -93,7 +78,7 @@ export default async function HomePage() {
               </Link>
             )}
           </div>
-          <Credit photo={waterfall} />
+          <PhotoCredit credit={waterfall.credit} />
         </div>
       </section>
 
