@@ -1,54 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HYL — Skin & Hair Care, Made Simple
 
-## Getting Started
+HYL is a skin and hair care shop with **My Shelf**: a private list where anyone who wants to keep their routine straight can track the products they own, when they opened them, how they rate them, and notes on what works for them. Create an account, add products by hand or straight from the shop, and edit or delete them anytime.
 
-First, run the development server:
+**Live site:** https://real-midterm-mu.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What you can do
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Browse the shop** without an account (products come from the public [DummyJSON](https://dummyjson.com) API).
+- **Create an account, sign in, and sign out** with email and password.
+- **My Shelf** (signed in only): add a product, see your list, open one for its details, edit it, and delete it. "Add to my shelf" on any shop product pre-fills the form.
+- Your shelf is yours alone: the API refuses anyone who isn't signed in, and nobody can see, change, or delete someone else's items.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built with
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js](https://nextjs.org) 16 (App Router) with TypeScript and React 19
+- [Neon](https://neon.tech) Postgres, queried with [Drizzle ORM](https://orm.drizzle.team)
+- [Better Auth](https://www.better-auth.com) for accounts, sign-in sessions, and password hashing
+- [Tailwind CSS](https://tailwindcss.com) 4 for base styles
+- [Vitest](https://vitest.dev) and [PGlite](https://pglite.dev) (in-memory Postgres) for tests
+- Deployed on [Vercel](https://vercel.com)
 
-## Learn More
+## Run it on your own computer
 
-To learn more about Next.js, take a look at the following resources:
+You need [Node.js](https://nodejs.org) 20 or newer and a free [Neon](https://neon.tech) Postgres database.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone the repo and install packages:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   git clone https://github.com/danielsimpson343-oss/real-midterm.git
+   cd real-midterm
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Create the database tables. In the Neon dashboard, open your project's **SQL Editor**, paste the whole of [`db/001_initial_schema.sql`](db/001_initial_schema.sql), and run it. (Or, with `psql` installed: `psql "<your connection string>" -f db/001_initial_schema.sql`.) It's safe to run more than once.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Set the environment variables. Copy the example file and fill in the values:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Real Midterm
+   ```bash
+   cp .env.example .env.local
+   ```
 
-## Definition of Done
-An item is only "Done" when all of the following are true:
-- Merged into `main`
-- Reviewed and approved by a teammate (not the author)
-- Every acceptance criterion on the issue is checked off
-- Works at phone width
-- No errors in the browser console
-- Visible on the deployed URL
+   Then generate a sign-in secret and paste it into `BETTER_AUTH_SECRET` in `.env.local`:
 
-## Live site
-https://real-midterm-mu.vercel.app/
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   ```
 
-## Team
-- @danielsimpson343-oss
-- @renaldojordan
-- @jeremyhay
+4. Start the app and open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+## Environment variables
+
+Listed in [`.env.example`](.env.example). Real values go in `.env.local` (never committed) and in Vercel's **Settings → Environment Variables** for the live site.
+
+| Name | What it is |
+|---|---|
+| `DATABASE_URL` | The Neon Postgres connection string |
+| `BETTER_AUTH_SECRET` | A long random string that signs sign-in sessions |
+| `BETTER_AUTH_URL` | The app's own URL: `http://localhost:3000` locally, the Vercel URL in production |
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm test` | Run the unit tests (no database needed: they use an in-memory Postgres) |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Production build |
+
+## How it's put together
+
+- `db/001_initial_schema.sql` creates every table. Database changes are plain `.sql` files, run by hand against each environment's database.
+- `drizzle/schema.ts` describes the same tables to the app.
+- `lib/auth.ts` sets up Better Auth. `app/api/auth/[...all]/route.ts` only lets through the four auth endpoints the app uses (sign up, sign in, sign out, get session).
+- `app/api/shelf` is the shelf API: `GET`/`POST /api/shelf` and `GET`/`PATCH`/`DELETE /api/shelf/:id`. Every request checks the session (401 if signed out). Every query is limited to the caller's own items, so someone else's item answers 404.
+- `app/shelf/*` are the shelf pages. They call the API from the browser and never touch the database directly.
+
+## Who built what
+
+- The midterm site (home, shop, product pages, nav, about, 404, Vercel deploy) was built by @danielsimpson343-oss, with @renaldojordan and @jeremyhay on the midterm team.
+- The capstone (database, sign-in, the shelf API and pages, tests, README) was built solo by @danielsimpson343-oss. See issues #10–#13 on the [project board](https://github.com/users/danielsimpson343-oss/projects/5).
