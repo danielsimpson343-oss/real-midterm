@@ -1,8 +1,37 @@
 @import "tailwindcss";
 
+/*
+ * Earth-tone palette: linen, soil, moss, clay and sage. Every pair used for
+ * text keeps WCAG AA contrast in light and dark.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f1e7; /* linen */
+  --foreground: #2f2a22; /* rich soil */
+  --muted: #645844; /* bark */
+  --border: #d9ccb4; /* sand */
+  --accent: #55663a; /* moss */
+  --accent-text: #fdfbf6;
+  --clay: #9a5428; /* terracotta, for small highlights */
+  --sage: #e3e8d5; /* sage wash */
+  --danger: #a4321f;
+  --surface: #fbf8f1;
+  --hero-text: #fdfbf6;
+  --heading-font: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1c1914;
+    --foreground: #efe7d8;
+    --muted: #c4b69d;
+    --border: #40382c;
+    --accent: #aabd85;
+    --accent-text: #1c1914;
+    --clay: #e0a072;
+    --sage: #2a2e22;
+    --danger: #ff9b85;
+    --surface: #25211a;
+  }
 }
 
 @theme inline {
@@ -12,37 +41,16 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
 }
 
-:root {
-  --muted: #555;
-  --border: #ddd;
-  --accent: #000;
-  --accent-text: #fff;
-  --danger: #b42318;
-  --surface: #fafafa;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --muted: #b5b5b5;
-    --border: #333;
-    --accent: #ededed;
-    --accent-text: #0a0a0a;
-    --danger: #ff8a80;
-    --surface: #161616;
-  }
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
 }
 
 /* Navigation */
@@ -54,6 +62,7 @@ body {
   gap: 1.25rem 2rem;
   padding: 1.25rem;
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 .nav a {
   text-decoration: none;
@@ -64,7 +73,13 @@ body {
   text-decoration: underline;
 }
 .nav .nav-brand {
+  font-family: var(--heading-font);
   font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+.nav .nav-brand::before {
+  content: "❦ ";
 }
 .nav .nav-cta {
   padding: 0.4rem 1rem;
@@ -204,7 +219,7 @@ body {
   text-decoration: none !important;
 }
 .card:hover {
-  border-color: var(--foreground);
+  border-color: var(--accent);
 }
 .card h3 {
   font-weight: bold;
@@ -280,4 +295,108 @@ body {
   padding: 2rem;
   text-align: center;
   margin-top: 1.5rem;
+}
+
+/* Home page: waterfall hero, garden and grove */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: 4rem 1.25rem;
+  text-align: center;
+  color: var(--hero-text);
+  background-color: #3b3427; /* shows while the photo loads */
+  background-size: cover;
+  background-position: center;
+}
+.hero::before {
+  /* darkens the photo so the text keeps its contrast */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(28, 25, 20, 0.6), rgba(28, 25, 20, 0.78));
+}
+.hero > * {
+  position: relative;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  max-width: 720px;
+}
+.hero .eyebrow {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+}
+.hero p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.hero .button {
+  border-color: var(--hero-text);
+  text-shadow: none;
+}
+.hero .actions {
+  margin-bottom: 1.25rem;
+}
+.hero .button.secondary {
+  color: var(--hero-text);
+}
+.hero .credit,
+.hero .credit a {
+  color: var(--hero-text);
+}
+.credit {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+.nature-band {
+  background: var(--sage);
+  padding: 3rem 1.25rem;
+}
+.nature-section {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 960px;
+  margin: 0 auto;
+}
+.nature-section + .nature-section {
+  margin-top: 3rem;
+}
+.nature-section img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.nature-section .eyebrow {
+  color: var(--clay);
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.nature-section h2 {
+  font-size: 1.8rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.botanicals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.botanicals li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
 }

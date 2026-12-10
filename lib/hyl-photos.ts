@@ -16,6 +16,16 @@ type HylPhoto = {
 
 const UTM = "utm_source=hyl_skin_hair&utm_medium=referral";
 
+/** A cropped images.unsplash.com URL for a photo id. */
+export function unsplashImageUrl(imageId: string, width: number, height = width): string {
+  return `https://images.unsplash.com/photo-${imageId}?w=${width}&h=${height}&fit=crop&auto=format&q=80`;
+}
+
+/** A photographer's Unsplash profile, with the referral tags Unsplash asks for. */
+export function unsplashProfileUrl(username: string): string {
+  return `https://unsplash.com/@${username}?${UTM}`;
+}
+
 export const HYL_PHOTOS: Record<string, HylPhoto> = {
   "moisture-rich-shampoo": { imageId: "1747858989102-cca0f4dc4a11", photographer: "Ela De Pure", username: "eladepure" },
   "deep-hydration-conditioner": { imageId: "1749856727296-481414df24e5", photographer: "Ela De Pure", username: "eladepure" },
@@ -45,14 +55,14 @@ function photoFor(slug: string): HylPhoto | null {
 export function hylPhotoUrl(slug: string, size = 600): string | null {
   const photo = photoFor(slug);
   if (!photo) return null;
-  return `https://images.unsplash.com/photo-${photo.imageId}?w=${size}&h=${size}&fit=crop&auto=format&q=80`;
+  return unsplashImageUrl(photo.imageId, size);
 }
 
 /** "Photo by <name> on Unsplash" credit for a product, or null if it has no photo. */
 export function hylPhotoCredit(slug: string): PhotoCredit | null {
   const photo = photoFor(slug);
   if (!photo) return null;
-  return { name: photo.photographer, url: `https://unsplash.com/@${photo.username}?${UTM}` };
+  return { name: photo.photographer, url: unsplashProfileUrl(photo.username) };
 }
 
 export const UNSPLASH_URL = `https://unsplash.com/?${UTM}`;
