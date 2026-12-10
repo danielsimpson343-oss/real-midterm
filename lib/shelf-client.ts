@@ -12,7 +12,7 @@ export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; status: number; error: string; fields?: FieldErrors };
 
-async function call<T>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
+export async function call<T>(url: string, init?: RequestInit): Promise<ApiResult<T>> {
   let res: Response;
   try {
     res = await fetch(url, {

@@ -1,6 +1,6 @@
 /**
- * Drizzle mirror of db/001_initial_schema.sql. The SQL file is the source of
- * truth and is run by hand; this file only describes the tables to the app.
+ * Drizzle mirror of the db/NNN_*.sql files. The SQL files are the source of
+ * truth and are run by hand; this file only describes the tables to the app.
  *
  * The auth tables use Better Auth's own field names (better-auth 1.7.21). Its
  * Drizzle adapter looks fields up by property name at startup, so renaming one
@@ -116,4 +116,36 @@ export const shelfItems = pgTable(
     updatedAt: updatedAt(),
   },
   (t) => [index("shelf_items_user_id_idx").on(t.userId)],
+);
+
+/** A placed order (db/003_orders.sql). Always read through the owner's user id. */
+export const orders = pgTable(
+  "orders",
+  {
+    id: serial().primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: text().notNull().default("placed"),
+    totalCents: integer("total_cents").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("orders_user_id_idx").on(t.userId)],
+);
+
+/** One line of an order, with the product's name and price copied at checkout. */
+export const orderItems = pgTable(
+  "order_items",
+  {
+    id: serial().primaryKey(),
+    orderId: integer("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    productId: integer("product_id").references(() => products.id, { onDelete: "set null" }),
+    slug: text().notNull(),
+    name: text().notNull(),
+    priceCents: integer("price_cents").notNull(),
+    quantity: integer().notNull(),
+  },
+  (t) => [index("order_items_order_id_idx").on(t.orderId)],
 );
