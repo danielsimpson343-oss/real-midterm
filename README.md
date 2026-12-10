@@ -77,6 +77,7 @@ Listed in [`.env.example`](.env.example). Real values go in `.env.local` (never 
 - `drizzle/schema.ts` describes the same tables to the app.
 - `lib/catalog.ts` merges HYL's own products (the `products` table) with DummyJSON's into shop sections, served read-only by `GET /api/products` and `GET /api/products/:slug`. If either source is down, the shop still shows the other.
 - `lib/hyl-photos.ts` maps each HYL product to a free stock photo from [Unsplash](https://unsplash.com) (Unsplash License), loaded straight from images.unsplash.com. Each product page credits the photographer. If a photo fails to load, the page shows a simple HYL tile instead.
+- `lib/nature-photos.ts` holds the home page's nature photos (waterfall, garden, grove, wildflowers, herbs), also free Unsplash photos credited on the page. The earth-tone colors live as CSS variables at the top of `app/globals.css`, with a matching dark mode.
 - `lib/auth.ts` sets up Better Auth. `app/api/auth/[...all]/route.ts` only lets through the four auth endpoints the app uses (sign up, sign in, sign out, get session).
 - `app/api/shelf` is the shelf API: `GET`/`POST /api/shelf` and `GET`/`PATCH`/`DELETE /api/shelf/:id`. Every request checks the session (401 if signed out). Every query is limited to the caller's own items, so someone else's item answers 404.
 - `app/shelf/*` are the shelf pages. They call the API from the browser and never touch the database directly.

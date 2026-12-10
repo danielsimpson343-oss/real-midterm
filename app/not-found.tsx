@@ -6,19 +6,10 @@ export default function NotFound() {
       <h1 style={{ fontSize: "2rem", marginBottom: "1rem" }}>
         Page Not Found
       </h1>
-      <p style={{ marginBottom: "2rem", color: "#555" }}>
+      <p style={{ marginBottom: "2rem", color: "var(--muted)" }}>
         Sorry, we could not find the page you are looking for.
       </p>
-      <Link
-        href="/"
-        style={{
-          background: "#000",
-          color: "#fff",
-          padding: "0.75rem 1.5rem",
-          borderRadius: "6px",
-          textDecoration: "none",
-        }}
-      >
+      <Link href="/" className="button">
         Back to Home
       </Link>
     </main>

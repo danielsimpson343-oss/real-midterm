@@ -18,7 +18,7 @@ export default function AboutPage() {
       <h1 style={{ fontSize: "2rem", marginBottom: "1rem" }}>About HYL</h1>
       <p
         className={lora.className}
-        style={{ color: "#444", lineHeight: 1.6, fontSize: "1.05rem" }}
+        style={{ color: "var(--muted)", lineHeight: 1.6, fontSize: "1.05rem" }}
       >
         HYL LLC was founded on a simple belief: skin and hair care should be
         trustworthy, simple, and made with purpose. We carefully source every
