@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { addToShelfHref } from "@/lib/shop-category";
 
 type Product = {
   id: number;
@@ -6,6 +7,8 @@ type Product = {
   description: string;
   price: number;
   images: string[];
+  brand?: string;
+  category?: string;
 };
 
 async function getProduct(id: string): Promise<Product> {
@@ -35,6 +38,11 @@ export default async function ProductDetailPage({
       />
       <p style={{ fontSize: "1.25rem", fontWeight: "bold" }}>${product.price}</p>
       <p>{product.description}</p>
+      <p style={{ marginTop: "1.5rem" }}>
+        <Link href={addToShelfHref(product)} className="button">
+          + Add to my shelf
+        </Link>
+      </p>
     </main>
   );
 }
